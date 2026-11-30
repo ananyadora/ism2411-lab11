@@ -1,4 +1,5 @@
 # Exercise 1
+
 print("--- Exercise 1: One customer ---")
 customer = {
     "name": "Alice",
@@ -26,6 +27,7 @@ del customer["email"]
 print("After deleting email:", customer)
 
 # Exercise 3: Safe lookup
+
 print("\n--- Exercise 3: Safe lookup ---")
 email_lookup = customer.get("email", "no email on file")
 print(".get() result:", email_lookup)
@@ -36,6 +38,7 @@ except KeyError as exc:
     print(f"Caught KeyError when using bracket notation for missing key {exc}")
 
 # Exercise 4: Iterate
+
 print("\n--- Exercise 4: Iterate ---")
 for key, value in customer.items():
     print(f"{key}: {value}")
@@ -46,6 +49,45 @@ for key, value in customer.items():
 print("Iterating without .items() yields keys only:")
 for key in customer:
     print(key)
+
+# Exercise 5: Lookup table
+
+print("\n--- Exercise 5: Lookup table ---")
+tier_discounts = {
+    "bronze": 0.0,
+    "silver": 0.05,
+    "gold": 0.10,
+    "platinum": 0.15,
+}
+
+purchase_amount = 200.00
+current_tier = customer.get("tier", "bronze")
+discount_rate = tier_discounts.get(current_tier, 0.0)
+final_price = purchase_amount * (1 - discount_rate)
+
+print(
+    f"Tier: {current_tier} | Discount: {discount_rate * 100:.0f}% | "
+    f"Final Price: ${final_price:.2f}"
+)
+
+# Exercise 6: List of dicts
+
+print("\n--- Exercise 6: List of dicts ---")
+customers = [
+    {"name": "Alice", "tier": "platinum", "ytd_spend": 1800.00},
+    {"name": "Bob", "tier": "silver", "ytd_spend": 450.00},
+    {"name": "Carla", "tier": "bronze", "ytd_spend": 120.00},
+]
+
+sample_purchase = 300.00
+for person in customers:
+    person_tier = person.get("tier", "bronze")
+    rate = tier_discounts.get(person_tier, 0.0)
+    discount_amount = sample_purchase * rate
+    print(
+        f"{person['name']} ({person_tier}): ${discount_amount:.2f} discount on "
+        f"${sample_purchase:.2f}"
+    )
 
 
 
