@@ -122,4 +122,6 @@ for tx in transactions:
 for region in sorted(sales_by_region):
     print(f"{region}: {sales_by_region[region]}")
 
-
+# Reflection
+#1. In my work, I use bracket notation (d["key"]) when the key must be present and a missing key would point to a bug or damaged data. I use .get("key", default) when a field is optional or may be missing, such as an unverified customer detail or a lookup fallback, and I want to provide a safe default. As a general rule, use brackets when a missing key should cause an immediate error, and use .get() when it is expected to be missing and there is a reasonable fallback.
+#2. Adding up totals by region in a dictionary loop works much like using an Excel PivotTable or SUMIF/SUMIFS: both group transactions by a category and total the amounts. Python is more useful for large datasets because it can handle growth without spreadsheet row limits or slow recalculations. It can also run automatically in pipelines and connect directly to other code.
